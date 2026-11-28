@@ -1,0 +1,80 @@
+---
+title: "03 - Augment"
+format:
+  html:
+    embed-resources: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## Libraries
+
+```{r}
+library("tidyverse")
+library("here")
+```
+
+## Load the data and take a peak
+
+```{r}
+metadata <- read_csv(here("data/metadata.csv"))
+counts <- read_csv(here("data/counts.csv"))
+metadata
+counts |>
+  select(1:4) |>
+  slice_head(n = 3)
+```
+
+## Long format and join the sample information
+
+```{r}
+counts_long <- counts |>
+  pivot_longer(
+    cols = -gene_id,
+    names_to = "sample_id",
+    values_to = "count"
+  )
+
+dat_joined <- counts_long |>
+  left_join(metadata, by = "sample_id")
+```
+
+## Normalization... library size, CPM and log-CPM
+
+Samples were sequenced to different depths, therefore CPM (counts per million) corrects this, and log2(CPM + 1) makes the values more presentable (with the +1 for log(0)) 
+
+```{r}
+dat_aug <- dat_joined |>
+  group_by(sample_id) |>
+  mutate(
+    lib_size = sum(count),
+    cpm = count / lib_size * 1e6,
+    expression = log2(cpm + 1)
+  ) |>
+  ungroup()
+```
+
+## Flag expressed genes
+
+Noise is a common problem in RNAseq and a way to reduce its effect is removing the commonly low reads. Therefore, a gene is "expressed" if it has at least 10 reads in at least 8 samples. Genes are flagged, not removed
+
+```{r}
+dat_aug <- dat_aug |>
+  group_by(gene_id) |>
+  mutate(is_expressed = sum(count >= 10) >= 8) |>
+  ungroup() |>
+  relocate(sample_id, stimulus, time, donor, gene_id, count)
+
+dat_aug |>
+  distinct(gene_id, is_expressed) |>
+  count(is_expressed)
+```
+
+## Save
+
+```{r}
+dat_aug |>
+  write_tsv(file = here("data/03_dat_aug.tsv.gz"))
+```
