@@ -59,10 +59,10 @@ Moreover, donor is also included as a categorical variable to account for differ
 expression_all_time_points <- expression_data |>
   mutate(
     stimulus = fct_relevel(  # set RPMI control as reference
-      as_factor(stimulus),
+      factor(stimulus),
       "Control_group"
     ),
-    donor = as_factor(donor) # convert donors into discrete experimental grouping variable
+    donor = factor(donor) # convert donors into categorical variable
   )
 ```
 
