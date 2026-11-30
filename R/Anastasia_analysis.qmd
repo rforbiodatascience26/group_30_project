@@ -205,7 +205,7 @@ data_4h_results <- data_results |>
 
 16. Volcano plot 4h 
 ```{r}
-ggplot(data_4h_results,
+results_4h <- ggplot(data_4h_results,
        aes(x = estimate,
            y = neg_log10_padj,
            colour = regulation)) +
@@ -286,7 +286,7 @@ data_24h_results <- data_results |>
 
 18.Filter 24h and classify genes 
 ```{r}
-ggplot(data_24h_results,
+results_24h <- ggplot(data_24h_results,
        aes(x = estimate,
            y = neg_log10_padj,
            colour = regulation)) +
@@ -350,3 +350,6 @@ ggrepel::geom_text_repel(
   )
 ```
 
+
+
+ 
