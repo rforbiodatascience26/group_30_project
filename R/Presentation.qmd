@@ -25,37 +25,11 @@ format:
 editor: visual
 ---
 
-## Background {footer="false"}
+## Background and aim {footer="false"}
 
-Three important human fungal pathogens:
+![](../doc/background.png){fig-align="center" style="max-height: 430px; width: auto; height: auto;"}
 
-- *A. fumigatus*, *C. albicans* and *R. oryzae*
-
-Fungal exposure triggers immune responses and changes host gene expression.
-
-Different fungi may activate different host defence mechanisms.
-
-::: {.column width="100%"}
-```{r}
-#| echo: false
-#| out-width: "90%"
-#| fig-align: "center"
-#| fig-height: 5.5
-
-knitr::include_graphics("../doc/background.png")
-```
-:::
-
-
-## Aim and research questions {footer="false"}
-
-**Aim:** compare host gene expression responses to three fungal pathogens and identify shared antifungal responses, species-specific responses and time-dependent changes.
-
-**Research questions**
-
-1.  **Overall response:** Do the fungal stimulations give distinct expression profiles? How do samples cluster by fungus and time point?
-2.  **Inflammatory markers:** How do CXCL8, IL1B, IL6 and TNF respond, and how does this change from 4 h to 24 h?
-3.  **Differential expression:** Which genes go up or down versus control, and how do these responses differ by species and time?
+**Aim:** Identify shared antifungal, species specific and time dependent responses
 
 
 ## The data and its quality {footer="false"}
@@ -174,6 +148,17 @@ knitr::include_graphics("../results/martina/time_overlap.png")
 - Only 37 shared genes are specific to 4h and 12 to 24h, and none persist at both time points.
 - The shared response is not stable.
 :::
+
+## Selected cytokine genes {footer="false"}
+
+Four genes linked to the cytokine response to fungi were selected for comparison across stimuli and time points.
+
+| Ensembl gene ID | Gene symbol | Protein name |
+|:----------------|:------------|:-------------|
+| ENSG00000169429 | *CXCL8* | Interleukin-8 (IL-8) |
+| ENSG00000125538 | *IL1B* | Interleukin-1 beta (IL-1β) |
+| ENSG00000136244 | *IL6* | Interleukin-6 (IL-6) |
+| ENSG00000232810 | *TNF* | Tumor necrosis factor (TNF-α) |
 
 ## *C. albicans* against control {footer="false"}
 
