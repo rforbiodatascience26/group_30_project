@@ -260,11 +260,7 @@ knitr::include_graphics(
 
 - 
 
-  1.  Different responses depending on the fungal species: The differences in the numbers and directions of regulated genes suggest that the three fungi trigger distinct host transcriptional responses.
-
-- 
-
-  2.  Changes over time: The stronger upregulation observed for C. albicans at 24 h, together with the lower number of shared genes at 24 h, suggests that the transcriptional response may change over time.
+  1.  The differences in the numbers and directions of regulated genes suggest that the three fungi trigger distinct host transcriptional responses.
 
 - 
 
