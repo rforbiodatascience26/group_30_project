@@ -31,7 +31,6 @@ editor: visual
 
 **Aim:** Identify shared antifungal, species specific and time dependent responses
 
-
 ## The data and its quality {footer="false"}
 
 ::::: columns
@@ -59,7 +58,6 @@ knitr::include_graphics("../results/teo/04_library_size.png")
 - Library sizes range from 6 to 24 million reads (about 4-fold), so counts are converted to log2(CPM + 1)
 - About 63% of all counts are zero. 16,670 of 61,893 genes have at least 10 reads in at least 8 samples, and only these are kept for the PCA
 :::
-
 
 ## Principal Component Analysis {footer="false"}
 
@@ -153,12 +151,12 @@ knitr::include_graphics("../results/martina/time_overlap.png")
 
 Four genes linked to the cytokine response to fungi were selected for comparison across stimuli and time points.
 
-| Ensembl gene ID | Gene symbol | Protein name |
-|:----------------|:------------|:-------------|
-| ENSG00000169429 | *CXCL8* | Interleukin-8 (IL-8) |
-| ENSG00000125538 | *IL1B* | Interleukin-1 beta (IL-1β) |
-| ENSG00000136244 | *IL6* | Interleukin-6 (IL-6) |
-| ENSG00000232810 | *TNF* | Tumor necrosis factor (TNF-α) |
+| Ensembl gene ID | Gene symbol | Protein name                  |
+|:----------------|:------------|:------------------------------|
+| ENSG00000169429 | *CXCL8*     | Interleukin-8 (IL-8)          |
+| ENSG00000125538 | *IL1B*      | Interleukin-1 beta (IL-1β)    |
+| ENSG00000136244 | *IL6*       | Interleukin-6 (IL-6)          |
+| ENSG00000232810 | *TNF*       | Tumor necrosis factor (TNF-α) |
 
 ## *C. albicans* against control {footer="false"}
 
@@ -197,15 +195,14 @@ knitr::include_graphics("../results/greta/c_albicans_24h.png")
 :::
 :::::
 
-
 ## R. oryzae against control {footer="false"}
 
-::::: columns
+:::: columns
 ::: {.column width="48%"}
 | Direction | Article 4h | Our 4h | Article 24h | Our 24h |
-|-----------|------------:|--------:|-------------:|---------:|
-| Up        |         821 |     869 |         1733 |      154 |
-| Down      |         234 |    3926 |          715 |     2400 |
+|-----------|-----------:|-------:|------------:|--------:|
+| Up        |        821 |    869 |        1733 |     154 |
+| Down      |        234 |   3926 |         715 |    2400 |
 :::
 ::::
 
@@ -235,8 +232,7 @@ knitr::include_graphics("../results/swastika/R.oryzae vs control (24hr).png")
 
 ```
 :::
-::::
-
+:::::
 
 ## A. fumigatus against control {footer="false"}
 
@@ -270,13 +266,12 @@ knitr::include_graphics("../results/anastasia/volcano_plot24h.png")
 :::::
 
 ::: {style="font-size: 0.75em;"}
-- Differentially expressed genes were identified using BH-adjusted p-values < 0.05 and an estimated effect size above +1 or below −1, indicating upregulation and downregulation, respectively.
+- Differentially expressed genes were identified using BH-adjusted p-values \< 0.05 and an estimated effect size above +1 or below −1, indicating upregulation and downregulation, respectively.
 - *A. fumigatus* showed a more limited transcriptional response than the other fungi in the published analysis, with 270 significantly regulated genes at 4h and 50 at 24h, compared with much larger responses to *C. albicans* and *R. oryzae*.
 - At 4h, *A. fumigatus* induced a relatively balanced transcriptional response, with similar numbers of upregulated and downregulated genes.
 - At 24h, the response shifted towards upregulation, with 166 upregulated compared with only 15 downregulated genes.
 - Among the four selected inflammatory markers, *CXCL8* was the only one meeting both significance and effect-size criteria at both time points.
 :::
-
 
 ## Conclusion and Discussion {.smaller}
 
