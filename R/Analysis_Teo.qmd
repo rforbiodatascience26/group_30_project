@@ -1,0 +1,480 @@
+---
+title: "Analysis - Teo"
+format:
+  html:
+    embed-resources: true
+    toc: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+# Augment
+
+## Libraries
+
+```{r}
+library("tidyverse")
+library("here")
+```
+
+## Load the data and take a peak
+
+```{r}
+metadata <- read_csv(here("data/metadata.csv"))
+counts <- read_csv(here("data/counts.csv"))
+metadata
+counts |>
+  select(1:4) |>
+  slice_head(n = 3)
+```
+
+## Long format and join the sample information
+
+```{r}
+counts_long <- counts |>
+  pivot_longer(
+    cols = -gene_id,
+    names_to = "sample_id",
+    values_to = "count"
+  )
+
+dat_joined <- counts_long |>
+  left_join(metadata, by = "sample_id")
+```
+
+## Normalization... library size, CPM and log-CPM
+
+Samples were sequenced to different depths, therefore CPM (counts per million) corrects this, and log2(CPM + 1) makes the values more presentable (with the +1 for log(0)) 
+
+```{r}
+dat_aug <- dat_joined |>
+  group_by(sample_id) |>
+  mutate(
+    lib_size = sum(count),
+    cpm = count / lib_size * 1e6,
+    expression = log2(cpm + 1)
+  ) |>
+  ungroup()
+```
+
+## Flag expressed genes
+
+Noise is a common problem in RNAseq and a way to reduce its effect is removing the commonly low reads. Therefore, a gene is "expressed" if it has at least 10 reads in at least 8 samples. Genes are flagged, not removed
+
+```{r}
+dat_aug <- dat_aug |>
+  group_by(gene_id) |>
+  mutate(is_expressed = sum(count >= 10) >= 8) |>
+  ungroup() |>
+  relocate(sample_id, stimulus, time, donor, gene_id, count)
+
+dat_aug |>
+  distinct(gene_id, is_expressed) |>
+  count(is_expressed)
+```
+
+## Save
+
+```{r}
+dat_aug |>
+  write_tsv(file = here("data/03_dat_aug.tsv.gz"))
+```
+
+
+# Describe the database
+
+## Goal
+
+The purpose of this quatro document is to get to know the data and its quality.
+
+## Libraries
+
+```{r}
+library("tidyverse")
+library("here")
+library("broom")
+```
+
+## Helpers
+
+Colour the four stimuli, in the order we want them in plots
+
+```{r}
+stimulus_cols <- c(
+  "Control_group" = "#807e75",
+  "C_albicans" = "#2c72c9",
+  "A_fumigatus" = "#d35625",
+  "R_oryzae" = "#0f9667"
+)
+```
+
+## Load
+
+TSV files order by alphabetical order, therefore 4h will always appear after 24h and the control group would appear after somee of the stimulants. This is supposed to fix the order
+
+```{r}
+dat_aug <- read_tsv(file = here("data/03_dat_aug.tsv.gz")) |>
+  mutate(
+    stimulus = factor(stimulus, levels = names(stimulus_cols)),
+    time = factor(time, levels = c("4h", "24h")),
+    donor = factor(donor)
+  )
+```
+
+Check NA
+
+```{r}
+dat_aug |>
+  summarise(
+    n_na_stimulus = sum(is.na(stimulus)),
+    n_na_time = sum(is.na(time))
+  )
+```
+
+## Missing samples?
+
+```{r}
+samples <- dat_aug |>
+  distinct(sample_id, stimulus, time, donor, lib_size)
+
+design_table <- samples |>
+  count(stimulus, time) |>
+  pivot_wider(names_from = time, values_from = n)
+
+design_table
+
+design_table |>
+  write_tsv(file = here("results/04_design_table.tsv"))
+```
+
+Which one?
+
+```{r}
+samples |>
+  count(donor, stimulus, time) |>
+  complete(donor, stimulus, time, fill = list(n = 0)) |>
+  filter(n == 0)
+```
+Donor E is missing the R. oryzae 24h sample, this was removed from the database presumambly as a QC exclusion. Let's take a picture
+
+```{r}
+#| fig-width: 8
+#| fig-height: 3.5
+design_plot <- samples |>
+  count(donor, stimulus, time) |>
+  complete(donor, stimulus, time, fill = list(n = 0)) |>
+  mutate(sample = if_else(n > 0, "present", "missing")) |>
+  ggplot(mapping = aes(
+    x = donor,
+    y = stimulus,
+    fill = sample
+  )) +
+  geom_tile(colour = "white", linewidth = 1) +
+  scale_fill_manual(values = c(present = "#3e89e4", missing = "#af5937")) +
+  facet_wrap(~ time) +
+  labs(
+    title = "8 donors x 4 stimuli x 2 time points: one sample is missing",
+    x = "Donor",
+    y = NULL,
+    fill = "Sample"
+  ) +
+  theme_minimal(base_size = 12)
+
+design_plot
+
+ggsave(
+  filename = here("results/04_design.png"),
+  plot = design_plot,
+  width = 8,
+  height = 3.5,
+  dpi = 150,
+  bg = "white"
+)
+```
+
+## Sequencing depth
+
+```{r}
+lib_size_summary <- samples |>
+  summarise(
+    n_samples = n(),
+    min_mil = min(lib_size) / 1e6,
+    median_mil = median(lib_size) / 1e6,
+    max_mil = max(lib_size) / 1e6
+  ) |>
+  mutate(fold_difference = max_mil / min_mil)
+
+lib_size_summary
+
+lib_size_summary |>
+  write_tsv(file = here("results/04_library_size_summary.tsv"))
+```
+
+Library size differs a lot between samples. Therefore conversion to CPM will better represent and be comparable across donors...Lets take a picture
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+lib_size_plot <- samples |>
+  ggplot(mapping = aes(
+    x = donor,
+    y = lib_size / 1e6,
+    colour = stimulus
+  )) +
+  geom_point(
+    size = 2.5,
+    position = position_dodge(width = 0.6)
+  ) +
+  scale_colour_manual(values = stimulus_cols) +
+  facet_wrap(~ time) +
+  labs(
+    title = "Sequencing depth varies about 4-fold between samples",
+    x = "Donor",
+    y = "Library size (million reads)",
+    colour = "Stimulus"
+  ) +
+  theme_minimal(base_size = 12)
+
+lib_size_plot
+
+ggsave(
+  filename = here("results/04_library_size.png"),
+  plot = lib_size_plot,
+  width = 8,
+  height = 4,
+  dpi = 150,
+  bg = "white"
+)
+```
+
+## Should we be dropping genes based on extremely low count
+
+```{r}
+genes <- dat_aug |>
+  group_by(gene_id, is_expressed) |>
+  summarise(
+    mean_expression = mean(expression),
+    n_zero = sum(count == 0),
+    .groups = "drop"
+  )
+
+genes |>
+  count(is_expressed)
+
+dat_aug |>
+  summarise(prc_zero_counts = 100 * mean(count == 0))
+```
+A big part of the database has genes with a consistantly low count and these genes would cause problems later on if left in the analysis (ex. PCA, linear models etc.). Lets take a picture
+
+```{r}
+#| fig-width: 7
+#| fig-height: 4
+filter_plot <- genes |>
+  ggplot(mapping = aes(
+    x = mean_expression,
+    fill = is_expressed
+  )) +
+  geom_histogram(binwidth = 0.2, boundary = 0) +
+  scale_fill_manual(
+    values = c("FALSE" = "#dfdeda", "TRUE" = "#2864ad"),
+    labels = c("FALSE" = "removed", "TRUE" = "kept")
+  ) +
+  labs(
+    title = "Most genes are consistantly never detected",
+    subtitle = "Kept = at least 10 reads in at least 8 out of 63 samples",
+    x = "Mean expression per gene",
+    y = "Number of genes",
+    fill = "Filter"
+  ) +
+  theme_minimal(base_size = 12)
+
+filter_plot
+
+ggsave(
+  filename = here("results/04_filter.png"),
+  plot = filter_plot,
+  width = 7,
+  height = 4,
+  dpi = 150,
+  bg = "white"
+)
+```
+
+## PCA 
+
+Prepare the data to be fed into prcomp()
+
+```{r}
+dat_exp <- dat_aug |>
+  filter(is_expressed)
+
+dat_wide <- dat_exp |>
+  select(sample_id, gene_id, expression) |>
+  pivot_wider(
+    names_from = gene_id,
+    values_from = expression
+  )
+
+dim(dat_wide)
+```
+
+Do the PCA
+
+```{r}
+pca_fit <- dat_wide |>
+  select(-sample_id) |>
+  prcomp(scale. = TRUE)
+```
+
+Connect scores with their corresponding samples
+
+```{r}
+pca_aug <- pca_fit |>
+  augment(dat_wide |> select(sample_id)) |>
+  left_join(samples, by = "sample_id")
+
+pca_aug |>
+  select(sample_id, stimulus, time, donor, .fittedPC1, .fittedPC2) |>
+  slice_head(n = 5)
+```
+
+Variance explained by each principal component
+
+```{r}
+pca_var <- pca_fit |>
+  tidy(matrix = "eigenvalues")
+
+pca_var |>
+  slice_head(n = 5)
+```
+
+Create the PC labels for the later images
+
+```{r}
+pc1_prc <- pca_var |>
+  filter(PC == 1) |>
+  pull(percent)
+
+pc2_prc <- pca_var |>
+  filter(PC == 2) |>
+  pull(percent)
+
+pc3_prc <- pca_var |>
+  filter(PC == 3) |>
+  pull(percent)
+
+
+pc1_label <- str_c("PC1 (", round(100 * pc1_prc, 1), "% variance)")
+
+pc2_label <- str_c("PC2 (", round(100 * pc2_prc, 1), "% variance)")
+
+pc3_label <- str_c("PC3 (", round(100 * pc3_prc, 1), "% variance)")
+```
+
+The Scree plot to show the variance
+
+```{r}
+#| fig-width: 7
+#| fig-height: 3.5
+scree_plot <- pca_var |>
+  filter(PC <= 10) |>
+  ggplot(mapping = aes(
+    x = PC,
+    y = percent * 100
+  )) +
+  geom_col(fill = "#1d64b9") +
+  scale_x_continuous(breaks = 1:10) +
+  labs(
+    title = "Variance explained by the first 10 components",
+    x = "Principal component",
+    y = "Variance explained (%)"
+  ) +
+  theme_minimal(base_size = 12)
+
+scree_plot
+
+ggsave(
+  filename = here("results/04_pca_scree.png"),
+  plot = scree_plot,
+  width = 7,
+  height = 3.5,
+  dpi = 150,
+  bg = "white"
+)
+```
+
+PC1 vs PC2 coloured by stimulus
+
+```{r}
+#| fig-width: 7
+#| fig-height: 5
+pca_stim <- pca_aug |>
+  ggplot(mapping = aes(
+    x = .fittedPC1,
+    y = .fittedPC2,
+    colour = stimulus,
+    shape = time
+  )) +
+  geom_point(size = 3) +
+  scale_colour_manual(values = stimulus_cols) +
+  scale_shape_manual(values = c("4h" = 16, "24h" = 17)) +
+  labs(
+    title = "Samples separate by time and by stimulus",
+    x = pc1_label,
+    y = pc2_label,
+    colour = "Stimulus",
+    shape = "Time"
+  ) +
+  theme_minimal(base_size = 12)
+
+pca_stim
+
+ggsave(
+  filename = here("results/04_pca_stim.png"),
+  plot = pca_stim,
+  width = 7,
+  height = 5,
+  dpi = 150,
+  bg = "white"
+)
+```
+
+PC1 vs PC2 coloured by donor
+
+```{r}
+#| fig-width: 7
+#| fig-height: 5
+pca_donor <- pca_aug |>
+  ggplot(mapping = aes(
+    x = .fittedPC1,
+    y = .fittedPC2,
+    colour = donor,
+    shape = time
+  )) +
+  geom_point(size = 3) +
+  scale_shape_manual(values = c("4h" = 16, "24h" = 17)) +
+  labs(
+    title = "Same PCA, coloured by donor",
+    x = pc1_label,
+    y = pc2_label,
+    colour = "Donor",
+    shape = "Time"
+  ) +
+  theme_minimal(base_size = 12)
+
+pca_donor
+
+ggsave(
+  filename = here("results/04_pca_donor.png"),
+  plot = pca_donor,
+  width = 7,
+  height = 5,
+  dpi = 150,
+  bg = "white"
+)
+```
+
+
+
