@@ -74,18 +74,18 @@ editor: visual
       )
     ```
 
-7.   Calculate total reads, CPM and log2(CPM + 1)
+7.  Calculate total reads, CPM and log2(CPM + 1)
 
-    ```{r}
-    counts_aug <- counts_aug |>
-      group_by(sample_id) |>
-      mutate(
-        total_reads = sum(count),
-        cpm = count / total_reads * 1e6,
-        log_cpm = log2(cpm + 1)
-      ) |>
-      ungroup()
-    ```
+```{{r}}
+counts_aug <- counts_aug |>
+  group_by(sample_id) |>
+  mutate(
+    total_reads = sum(count),
+    cpm = count / total_reads * 1e6,
+    log_cpm = log2(cpm + 1)
+  ) |>
+  ungroup()
+```
 
 8.  Check CPM normalisation
 
@@ -132,20 +132,20 @@ editor: visual
       count(time, stimulus)
     ```
 
-12.  Check donor matching
+12. Check donor matching
 
-    ```{r}
-    sample_check <- counts_oryzae |>
-      distinct(sample_id, time, stimulus) |>
-      count(time, stimulus) |>
-      pivot_wider(
-        names_from = stimulus,
-        values_from = n,
-        values_fill = 0
-      )
+```{{r}}
+sample_check <- counts_oryzae |>
+  distinct(sample_id, time, stimulus) |>
+  count(time, stimulus) |>
+  pivot_wider(
+    names_from = stimulus,
+    values_from = n,
+    values_fill = 0
+  )
 
-    sample_check
-    ```
+sample_check
+```
 
 13. Prepare data for modelling
 
@@ -357,65 +357,65 @@ We fit one model for each gene at 4h and another at 24h.
 
     ```
 
-18.  Volcano plot of gene expression at 8hr
+18. Volcano plot of gene expression at 8hr
 
-    ```{r}
+```{{r}}
 
-    p2 <- gene_estimates |>
-      filter(time == "24h") |>
-      mutate(
-        neg_log10_q = -log10(pmax(q.value, 1e-300))
-      ) |>
-      ggplot(
-        aes(
-          x = estimate,
-          y = neg_log10_q
-        )
-      ) +
+p2 <- gene_estimates |>
+  filter(time == "24h") |>
+  mutate(
+    neg_log10_q = -log10(pmax(q.value, 1e-300))
+  ) |>
+  ggplot(
+    aes(
+      x = estimate,
+      y = neg_log10_q
+    )
+  ) +
 
-      geom_point(
-        aes(colour = expression),
-        size = 1.8,
-        alpha = 0.25
-      ) +
+  geom_point(
+    aes(colour = expression),
+    size = 1.8,
+    alpha = 0.25
+  ) +
 
-      geom_vline(
-        xintercept = 0,
-        colour = "black",
-        linewidth = 0.5
-      ) +
+  geom_vline(
+    xintercept = 0,
+    colour = "black",
+    linewidth = 0.5
+  ) +
 
-      scale_colour_manual(
-        values = c(
-          "Upregulated" = "red",
-          "Downregulated" = "blue",
-          "Not significant" = "grey70"
-        )
-      ) +
+  scale_colour_manual(
+    values = c(
+      "Upregulated" = "red",
+      "Downregulated" = "blue",
+      "Not significant" = "grey70"
+    )
+  ) +
 
-      labs(
-        title = "R. oryzae Stimulation at 24 Hours",
-        subtitle = "Compared with unstimulated RPMI control",
-        x = "Estimated difference",
-        y = "-log10(q-value)",
-        colour = "Expression"
-      ) +
+  labs(
+    title = "R. oryzae Stimulation at 24 Hours",
+    subtitle = "Compared with unstimulated RPMI control",
+    x = "Estimated difference",
+    y = "-log10(q-value)",
+    colour = "Expression"
+  ) +
 
-      theme_bw(base_size = 14) +
+  theme_bw(base_size = 14) +
 
-      theme(
-        legend.position = "right",
-        plot.title = element_text(size = 18, hjust = 0.5),
-        plot.subtitle = element_text(size = 12, hjust = 0.5),
-        axis.title = element_text(size = 14),
-        axis.text = element_text(size = 12),
-        panel.grid.major = element_line(colour = "grey90"),
-        panel.grid.minor = element_line(colour = "grey95"),
-        plot.margin = margin(t = 20, r = 20, b = 20, l = 20)
-      )
+  theme(
+    legend.position = "right",
+    plot.title = element_text(size = 18, hjust = 0.5),
+    plot.subtitle = element_text(size = 12, hjust = 0.5),
+    axis.title = element_text(size = 14),
+    axis.text = element_text(size = 12),
+    panel.grid.major = element_line(colour = "grey90"),
+    panel.grid.minor = element_line(colour = "grey95"),
+    plot.margin = margin(t = 20, r = 20, b = 20, l = 20)
+  )
 
-    p2
+p2
 
-    ```
+```
 
 19. Show
