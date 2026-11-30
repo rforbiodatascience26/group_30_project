@@ -57,9 +57,6 @@ knitr::include_graphics("../doc/background.png")
 2.  **Inflammatory markers:** How do CXCL8, IL1B, IL6 and TNF respond, and how does this change from 4 h to 24 h?
 3.  **Differential expression:** Which genes go up or down versus control, and how do these responses differ by species and time?
 
-::: notes
-About 1 minute. Read out the three research questions. The rest of the talk follows the team's analyses.
-:::
 
 ## The data and its quality {footer="false"}
 
@@ -89,9 +86,6 @@ knitr::include_graphics("../results/teo/04_library_size.png")
 - About 63% of all counts are zero. 16,670 of 61,893 genes have at least 10 reads in at least 8 samples, and only these are kept for the PCA
 :::
 
-::: notes
-About 1 minute. Teo's analysis, Analysis_Teo.qmd. The design is balanced apart from one missing sample. Sequencing depth differs between samples, which is why we normalise to CPM before comparing them. Most genes are barely detected, so they are filtered out before multivariate analysis.
-:::
 
 ## Principal Component Analysis {footer="false"}
 
@@ -120,10 +114,6 @@ knitr::include_graphics("../results/teo/04_pca_donor.png")
 - Samples separate by time point (4 h versus 24 h), and most *R. oryzae* samples lie far from all other groups
 - *C. albicans*, *A. fumigatus* and control samples overlap more, and there is no clear clustering by donor
 - Donors G and H seem to cluster differently from other donors in the *R. oryzae* stimulated samples
-:::
-
-::: notes
-About 1 minute. The PCA answers research question 1. Stimulus and time drive the main structure in the data, while donor does not. *R. oryzae* stands apart, which matches the strong *R. oryzae* response in the differential expression results that follow. A few *R. oryzae* samples sit with the other groups.
 :::
 
 ## Individual gene expression responses {footer="false"}
@@ -220,9 +210,6 @@ knitr::include_graphics("../results/greta/c_albicans_24h.png")
 :::
 :::::
 
-::: notes
-About 1.5 minutes. Greta's analysis, analysis_greta.qmd. Our counts come from her per-gene models. The article counts are the ones she recorded from the paper. Her 24 h article total is recorded there as "1055" in one line, which looks like a copy error. The table uses the article's 24 h values, 1733 up and 715 down.
-:::
 
 ## R. oryzae against control {footer="false"}
 
@@ -257,9 +244,7 @@ knitr::include_graphics(
 :::
 ::::::
 
-::: notes
-Swastika: add your analysis here once it is pushed to the R folder of the repository.
-:::
+
 
 ## Anastasia: placeholder {footer="false"}
 
@@ -269,9 +254,7 @@ Swastika: add your analysis here once it is pushed to the R folder of the reposi
 - Method
 - Main result
 
-::: notes
-Anastasia: add your analysis here once it is pushed to the R folder of the repository.
-:::
+
 
 ## Conclusion and Discussion {.smaller}
 
@@ -303,6 +286,3 @@ Anastasia: add your analysis here once it is pushed to the R folder of the repos
 
 **Questions?**
 
-::: notes
-About 1 minute. This is a draft built from the current analyses. The team should check the wording and fill in the remaining sections before presenting.
-:::
