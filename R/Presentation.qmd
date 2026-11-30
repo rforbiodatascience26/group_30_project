@@ -1,7 +1,7 @@
 ---
 title: "Human Immune Transcriptional Responses to Pathogenic Fungi"
 subtitle: "Analysis of human gene expression profiles following fungal infection using published count data (GSE162746)"
-author: "Group 30: Anastasia Baltzi, Greta, Martina Ippolito, Swastika, Teo"
+author: "Group 30: Anastasia Baltzi, Greta Gakaite, Martina Ippolito, Swastika Sapkota, Theodoros Papanikolas"
 footer: "22160 R for Bio Data Science - Technical University of Denmark"
 execute:
   echo: false
