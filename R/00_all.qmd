@@ -27,13 +27,3 @@ quarto::quarto_render("Swastika_analysis .qmd")
 quarto::quarto_render("Anastasia_analysis.qmd")
 quarto::quarto_render("Analysis_Teo.qmd")
 ```
-
-1.  General
-
-2.  Martina
-
-3.  Anastasia
-
-4.  Greta
-
-5.  Teo
