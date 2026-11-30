@@ -54,7 +54,7 @@ About 1 minute. Set the scene: three fungi, and the question of whether the immu
 About 1 minute. Read out the three research questions. The rest of the talk follows the team's analyses.
 :::
 
-## Teo: the data and its quality {footer=false}
+## The data and its quality {footer=false}
 
 ::::: columns
 ::: {.column width="50%"}
@@ -78,15 +78,15 @@ knitr::include_graphics("../results/04_library_size.png")
 
 ::: {style="font-size: 0.75em;"}
 - 63 samples: 8 donors × 4 stimuli × 2 time points, with only *R. oryzae* 24 h for donor E missing
-- Library sizes range from 5.8 to 23.9 million reads (about 4-fold), so counts are converted to log2(CPM + 1)
-- 62.7% of all counts are zero. 16,670 of 61,893 genes have at least 10 reads in at least 8 samples, and only these are kept for the PCA
+- Library sizes range from 6 to 24 million reads (about 4-fold), so counts are converted to log2(CPM + 1)
+- About 63% of all counts are zero. 16,670 of 61,893 genes have at least 10 reads in at least 8 samples, and only these are kept for the PCA
 :::
 
 ::: notes
 About 1 minute. Teo's analysis, Analysis_Teo.qmd. The design is balanced apart from one missing sample. Sequencing depth differs between samples, which is why we normalise to CPM before comparing them. Most genes are barely detected, so they are filtered out before multivariate analysis.
 :::
 
-## Teo: principal component analysis {footer=false}
+## Principal Component Analysis {footer=false}
 
 ::::: columns
 ::: {.column width="50%"}
@@ -112,6 +112,7 @@ knitr::include_graphics("../results/04_pca_donor.png")
 - PCA on the scaled log2(CPM + 1) values of the 16,670 kept genes. PC1 explains 32.2% and PC2 15.6% of the variance
 - Samples separate by time point (4 h versus 24 h), and most *R. oryzae* samples lie far from all other groups
 - *C. albicans*, *A. fumigatus* and control samples overlap more, and there is no clear clustering by donor
+- Donors G and H seem to cluster differently from other donors in the *R. oryzae* stimulated samples
 :::
 
 ::: notes
