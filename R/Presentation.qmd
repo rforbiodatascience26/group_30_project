@@ -275,18 +275,17 @@ knitr::include_graphics("../results/anastasia/volcano_plot24h.png")
 
 ## Conclusion and Discussion {.smaller}
 
-- The differences in the numbers and directions of regulated genes suggest that the three fungi trigger distinct host transcriptional responses.
-- The absence of genes shared at both 4h and 24h suggests that the common response across the three fungi is time-dependent.
-- A set of 49 genes is shared by all three fungi, mostly at 4 h
-- Samples separate mainly by time point and stimulus, not by donor, and *R. oryzae* stands apart in the PCA
-- *R. oryzae* gives the strongest transcriptional response in these analyses, mostly as downregulation
-- *C. albicans* results look similar across Martina's and Greta's models, but are below the article's counts
-- *A. fumigatus* induced a substantially smaller transcriptional response than *C. albicans* and *R. oryzae* at both time points
+- The three fungi trigger **distinct** host transcriptional responses
+  - *R. oryzae*: strongest response, mostly downregulation, and stands apart in the PCA
+  - *A. fumigatus*: much smaller response than the other two fungi
+  - *C. albicans*: consistent across our two models, but fewer genes than the article
+- Samples group by time point and stimulus, not by donor
+- 49 genes are shared by all three fungi, mostly at 4 h, and none at both time points, so the shared response is **time-dependent**
 
-Some limitations we faced:
+**Limitations**
 
-- The analysis uses log2-transformed CPM values and linear models rather than a dedicated RNA-seq differential expression method such as DESeq2.
-- Donor differences were included in the model, but interactions between donor and fungal stimulus were not investigated.
-- The number of significant genes depends on the selected adjusted p-value threshold (q-value below 0.05) and effect-size thresholds (above 1 or below -1).
+- log2 CPM with linear models instead of a dedicated RNA-seq method (DESeq2)
+- Donor × stimulus interactions not investigated
+- Results depend on the chosen thresholds (q < 0.05, effect size > 1 or < −1)
 
 *Questions?*
