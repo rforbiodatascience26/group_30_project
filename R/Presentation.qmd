@@ -226,7 +226,7 @@ knitr::include_graphics("../results/greta/c_albicans_24h.png")
 
 ::: {style="font-size: 0.75em;"}
 - Gene expression was analysed using log2 CPM values, and differential expression was assessed using adjusted p-values (BH correction).
-- One donor was excluded before model fitting due to a missing matching *R. oryzae* sample.
+- One donor was excluded from the analysis before model fitting due to absence of matching *R. oryzae* sample.
 - Strong inflammatory response observed at both 4 h and 24 h.
 :::
 
