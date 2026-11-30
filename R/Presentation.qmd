@@ -61,7 +61,7 @@ About 1 minute. Read out the three research questions. The rest of the talk foll
 #| echo: false
 #| out-width: "100%"
 
-knitr::include_graphics("../results/04_design.png")
+knitr::include_graphics("../results/teo/04_design.png")
 ```
 :::
 
@@ -70,7 +70,7 @@ knitr::include_graphics("../results/04_design.png")
 #| echo: false
 #| out-width: "100%"
 
-knitr::include_graphics("../results/04_library_size.png")
+knitr::include_graphics("../results/teo/04_library_size.png")
 ```
 :::
 :::::
@@ -93,7 +93,7 @@ About 1 minute. Teo's analysis, Analysis_Teo.qmd. The design is balanced apart f
 #| echo: false
 #| out-width: "100%"
 
-knitr::include_graphics("../results/04_pca_stim.png")
+knitr::include_graphics("../results/teo/04_pca_stim.png")
 ```
 :::
 
@@ -102,7 +102,7 @@ knitr::include_graphics("../results/04_pca_stim.png")
 #| echo: false
 #| out-width: "100%"
 
-knitr::include_graphics("../results/04_pca_donor.png")
+knitr::include_graphics("../results/teo/04_pca_donor.png")
 ```
 :::
 :::::
@@ -126,7 +126,7 @@ About 1 minute. The PCA answers research question 1. Stimulus and time drive the
 #| echo: false
 #| out-width: "100%"
 
-knitr::include_graphics("../results/scatplot_baseexpr_vs_estsize.png")
+knitr::include_graphics("../results/martina/scatplot_baseexpr_vs_estsize.png")
 ```
 :::
 
@@ -135,7 +135,7 @@ knitr::include_graphics("../results/scatplot_baseexpr_vs_estsize.png")
 #| echo: false
 #| out-width: "100%"
 
-knitr::include_graphics("../results/stacked_bar_gene_per_fungi.png")
+knitr::include_graphics("../results/martina/stacked_bar_gene_per_fungi.png")
 ```
 :::
 :::::
@@ -156,7 +156,7 @@ Genes regulated in the same direction by all three fungi,<br> separately at each
 #| echo: false
 #| out-width: "100%"
 
-knitr::include_graphics("../results/common_response.png")
+knitr::include_graphics("../results/martina/common_response.png")
 ```
 :::
 
@@ -165,7 +165,7 @@ knitr::include_graphics("../results/common_response.png")
 #| echo: false
 #| out-width: "100%"
 
-knitr::include_graphics("../results/time_overlap.png")
+knitr::include_graphics("../results/martina/time_overlap.png")
 ```
 :::
 :::::
@@ -181,20 +181,37 @@ knitr::include_graphics("../results/time_overlap.png")
 
 ::::: columns
 ::: {.column width="48%"}
-| Direction | Article 4 h | Our 4 h | Article 24 h | Our 24 h |
+| Direction | Article 4h | Our 4h | Article 24h | Our 24h |
 |-----------|------------:|--------:|-------------:|---------:|
 | Up        |         821 |     420 |         1733 |      934 |
 | Down      |         234 |     222 |          715 |      506 |
+:::
 
+:::
 -   Same log2 fold change and adjusted p-value thresholds as the article
 -   Model fitted per gene without DESeq2, so counts differ from the article
 -   Counts are close to Martina's *C. albicans* results
+
+::: columns
+::: {.column width="50%"}
+```{r}
+#| echo: false
+#| out-width: "100%"
+
+knitr::include_graphics("../results/greta/c_albicans_4h.png")
+```
 :::
 
-::: {.column width="52%"}
-![Volcano plots, *C. albicans* versus control 4h and 24h](images/greta-calbicans-24h.png){width="100%"}
+::: {.column width="50%"}
+```{r}
+#| echo: false
+#| out-width: "100%"
+
+knitr::include_graphics("../results/greta/c_albicans_24h.png")
+```
 :::
 :::::
+
 
 ::: notes
 About 1.5 minutes. Greta's analysis, analysis_greta.qmd. Our counts come from her per-gene models. The article counts are the ones she recorded from the paper. Her 24 h article total is recorded there as "1055" in one line, which looks like a copy error. The table uses the article's 24 h values, 1733 up and 715 down.
