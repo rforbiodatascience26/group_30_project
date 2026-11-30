@@ -55,7 +55,7 @@ About 1 minute. Read out the three research questions. The rest of the talk foll
 
 ## The data and its quality {footer="false"}
 
-::: columns
+::::: columns
 ::: {.column width="50%"}
 ```{r}
 #| echo: false
@@ -73,7 +73,7 @@ knitr::include_graphics("../results/04_design.png")
 knitr::include_graphics("../results/04_library_size.png")
 ```
 :::
-:::
+:::::
 
 ::: {style="font-size: 0.75em;"}
 -   63 samples: 8 donors × 4 stimuli × 2 time points, with only *R. oryzae* 24 h for donor E missing
@@ -87,7 +87,7 @@ About 1 minute. Teo's analysis, Analysis_Teo.qmd. The design is balanced apart f
 
 ## Principal Component Analysis {footer="false"}
 
-::: columns
+::::: columns
 ::: {.column width="50%"}
 ```{r}
 #| echo: false
@@ -105,7 +105,7 @@ knitr::include_graphics("../results/04_pca_stim.png")
 knitr::include_graphics("../results/04_pca_donor.png")
 ```
 :::
-:::
+:::::
 
 ::: {style="font-size: 0.75em;"}
 -   PCA on the scaled log2(CPM + 1) values of the 16,670 kept genes. PC1 explains 32.2% and PC2 15.6% of the variance
@@ -120,7 +120,7 @@ About 1 minute. The PCA answers research question 1. Stimulus and time drive the
 
 ## Individual gene expression responses {footer="false"}
 
-::: columns
+::::: columns
 ::: {.column width="50%"}
 ```{r}
 #| echo: false
@@ -138,7 +138,7 @@ knitr::include_graphics("../results/scatplot_baseexpr_vs_estsize.png")
 knitr::include_graphics("../results/stacked_bar_gene_per_fungi.png")
 ```
 :::
-:::
+:::::
 
 ::: {style="font-size: 0.75em;"}
 -   Significant genes: BH-adjusted q-value \< 0.05. Upregulated and downregulated genes have estimated effects above 1 or below -1.
@@ -150,7 +150,7 @@ knitr::include_graphics("../results/stacked_bar_gene_per_fungi.png")
 
 Genes regulated in the same direction by all three fungi,<br> separately at each time point
 
-::: columns
+::::: columns
 ::: {.column width="50%"}
 ```{r}
 #| echo: false
@@ -168,7 +168,7 @@ knitr::include_graphics("../results/common_response.png")
 knitr::include_graphics("../results/time_overlap.png")
 ```
 :::
-:::
+:::::
 
 ::: {style="font-size: 0.75em;"}
 -   The early shared response is mostly upregulation, which fits a rapid, general activation of host defence.
@@ -179,7 +179,7 @@ knitr::include_graphics("../results/time_overlap.png")
 
 ## Greta: *C. albicans* against control {footer="false"}
 
-::: columns
+::::: columns
 ::: {.column width="48%"}
 | Direction | Article 4 h | Our 4 h | Article 24 h | Our 24 h |
 |-----------|------------:|--------:|-------------:|---------:|
@@ -194,19 +194,47 @@ knitr::include_graphics("../results/time_overlap.png")
 ::: {.column width="52%"}
 ![Volcano plots, *C. albicans* versus control 4h and 24h](images/greta-calbicans-24h.png){width="100%"}
 :::
-:::
+:::::
 
 ::: notes
 About 1.5 minutes. Greta's analysis, analysis_greta.qmd. Our counts come from her per-gene models. The article counts are the ones she recorded from the paper. Her 24 h article total is recorded there as "1055" in one line, which looks like a copy error. The table uses the article's 24 h values, 1733 up and 715 down.
 :::
 
-## Swastika: placeholder {footer="false"}
+## R. oryzae against control {footer="false"}
 
-*Placeholder. Swastika's analysis is not in the repository yet.*
+::::: columns
 
--   Analysis question
--   Method
--   Main result
+::: {.column width="50%"}
+```{r}
+#| echo: false
+#| out-width: "100%"
+
+knitr::include_graphics(
+  "../results/Plot of R.oryzae vs control/R. oryzae vs control(4h).png"
+)
+```
+:::
+
+::: {.column width="50%"}
+```{r}
+#| echo: false
+#| out-width: "100%"
+
+knitr::include_graphics(
+  "../results/Plot of R.oryzae vs control/R.oryzae vs control (24hr).png"
+)
+
+```
+:::
+
+
+::: {style="font-size: 0.75em;"}
+-   Gene expression was analysed using log2 CPM values, and differential expression was assessed     using adjusted p-values (BH correction).
+-   One donor was excluded before model fitting due to a missing matching *R. oryzae* sample.
+-   Strong inflammatory response observed at both 4 h and 24 h. 
+:::
+
+:::::
 
 ::: notes
 Swastika: add your analysis here once it is pushed to the R folder of the repository.
