@@ -181,16 +181,18 @@ knitr::include_graphics("../results/martina/time_overlap.png")
 
 ::: columns
 ::: {.column width="48%"}
-| Direction | Article 4 h | Our 4 h | Article 24 h | Our 24 h |
+| Direction | Article 4h | Our 4h | Article 24h | Our 24h |
 |-----------|------------:|--------:|-------------:|---------:|
 | Up        |         821 |     420 |         1733 |      934 |
 | Down      |         234 |     222 |          715 |      506 |
+:::
 
+:::
 -   Same log2 fold change and adjusted p-value thresholds as the article
 -   Model fitted per gene without DESeq2, so counts differ from the article
 -   Counts are close to Martina's *C. albicans* results
-:::
 
+::: columns
 ::: {.column width="50%"}
 ```{r}
 #| echo: false
@@ -207,6 +209,7 @@ knitr::include_graphics("../results/greta/c_albicans_4h.png")
 
 knitr::include_graphics("../results/greta/c_albicans_24h.png")
 ```
+:::
 :::
 
 
