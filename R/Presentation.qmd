@@ -28,7 +28,7 @@ editor: visual
 
 Three important human fungal pathogens:
 
-- *A. fumigatus*, *C. albicans* and *R. oryzae*
+-   *A. fumigatus*, *C. albicans* and *R. oryzae*
 
 Fungal exposure triggers immune responses and changes host gene expression.
 
@@ -56,91 +56,71 @@ About 1 minute. Read out the three research questions. The rest of the talk foll
 
 *Placeholder. Teo to add 1 to 3 slides here.*
 
-- Sample sizes per fungus, time point and donor
-- Summary statistics of the expression data
-- Statistical tests and what they show
+-   Sample sizes per fungus, time point and donor
+-   Summary statistics of the expression data
+-   Statistical tests and what they show
 
 ::: notes
 Teo: replace this slide with your descriptive and statistics content. Keep it to 1 to 3 slides, and reduce the deck to 10 slides in total if you add more.
 :::
 
-
 ## Individual gene expression responses
 
-:::: {.columns}
-
+::::: columns
 ::: {.column width="50%"}
-
 ```{r}
 #| echo: false
 #| out-width: "100%"
 
 knitr::include_graphics("../results/scatplot_baseexpr_vs_estsize.png")
 ```
-
 :::
 
 ::: {.column width="50%"}
-
 ```{r}
 #| echo: false
 #| out-width: "100%"
 
 knitr::include_graphics("../results/stacked_bar_gene_per_fungi.png")
 ```
-
 :::
+:::::
 
-::::
-
-<div style="font-size: 0.75em;">
-
-- Significant genes: BH-adjusted q-value < 0.05. Upregulated and downregulated genes have estimated effects above 1 or below -1.
-- *R. oryzae* accounts for about 92% of downregulated genes at 4 h and 89% at 24 h, so most of the transcriptional shutdown is specific to this fungus.
-- The upregulated side changes over time: *R. oryzae* gives 66% of upregulated genes at 4 h, but *C. albicans* gives 58% at 24 h.
-
-
-</div>
+::: {style="font-size: 0.75em;"}
+-   Significant genes: BH-adjusted q-value \< 0.05. Upregulated and downregulated genes have estimated effects above 1 or below -1.
+-   *R. oryzae* accounts for about 92% of downregulated genes at 4 h and 89% at 24 h, so most of the transcriptional shutdown is specific to this fungus.
+-   The upregulated side changes over time: *R. oryzae* gives 66% of upregulated genes at 4 h, but *C. albicans* gives 58% at 24 h.
+:::
 
 ## Shared transcriptional responses across fungi
 
 Genes regulated in the same direction by all three fungi,<br> separately at each time point
 
-:::: {.columns}
-
+::::: columns
 ::: {.column width="50%"}
-
 ```{r}
 #| echo: false
 #| out-width: "100%"
 
 knitr::include_graphics("../results/common_response.png")
 ```
-
 :::
 
 ::: {.column width="50%"}
-
 ```{r}
 #| echo: false
 #| out-width: "100%"
 
 knitr::include_graphics("../results/time_overlap.png")
 ```
-
 :::
+:::::
 
-::::
-
-<div style="font-size: 0.75em;">
-
-- The early shared response is mostly upregulation, which fits a rapid, general activation of host defence.
-- The late shared response flips to mostly downregulation, so the common programme changes character over time.
-- Only 37 shared genes are specific to 4 h and 12 to 24 h, and none persist at both time points. The fungi share a response, but not a stable one.
-
-</div>
-
-
+::: {style="font-size: 0.75em;"}
+-   The early shared response is mostly upregulation, which fits a rapid, general activation of host defence.
+-   The late shared response flips to mostly downregulation, so the common programme changes character over time.
+-   Only 37 shared genes are specific to 4 h and 12 to 24 h, and none persist at both time points. The fungi share a response, but not a stable one.
+:::
 
 ## Greta: *C. albicans* against control {.smaller}
 
@@ -151,9 +131,9 @@ knitr::include_graphics("../results/time_overlap.png")
 | Up        |         821 |     420 |         1733 |      934 |
 | Down      |         234 |     222 |          715 |      506 |
 
-- Same log2 fold change and adjusted p-value thresholds as the article
-- Model fitted per gene without DESeq2, so counts differ from the article
-- Counts are close to Martina's *C. albicans* results
+-   Same log2 fold change and adjusted p-value thresholds as the article
+-   Model fitted per gene without DESeq2, so counts differ from the article
+-   Counts are close to Martina's *C. albicans* results
 :::
 
 ::: {.column width="52%"}
@@ -165,13 +145,45 @@ knitr::include_graphics("../results/time_overlap.png")
 About 1.5 minutes. Greta's analysis, analysis_greta.qmd. Our counts come from her per-gene models. The article counts are the ones she recorded from the paper. Her 24 h article total is recorded there as "1055" in one line, which looks like a copy error. The table uses the article's 24 h values, 1733 up and 715 down.
 :::
 
-## Swastika: placeholder {.smaller}
+## *R. oryzae* against control {.smaller}
 
-*Placeholder. Swastika's analysis is not in the repository yet.*
+::: {style="font-size: 0.75em;"}
+-   Gene expression was analysed using log2 CPM values, and differential expression was assessed        using adjusted p-values (BH correction).
+-   One donor excluded due to a missing matching *R. oryzae* sample.
+-   Strong inflammatory response observed at both 4 h and 24 h.
+:::
 
-- Analysis question
-- Method
-- Main result
+
+
+::::: columns
+
+::: {.column width="50%"}
+
+```{r}
+#| echo: false
+#| out-width: "100%"
+
+knitr::include_graphics(
+  "../results/Plot of R.oryzae vs control/R. oryzae vs control(4h).png"
+)
+
+```
+:::
+
+::: {.column width="50%"}
+
+```{r}
+#| echo: false
+#| out-width: "100%"
+
+knitr::include_graphics(
+  "../results/Plot of R.oryzae vs control/R.oryzae vs control (24hr).png"
+)
+
+```
+:::
+
+:::::
 
 ::: notes
 Swastika: add your analysis here once it is pushed to the R folder of the repository.
@@ -181,9 +193,9 @@ Swastika: add your analysis here once it is pushed to the R folder of the reposi
 
 *Placeholder. Anastasia's analysis is not in the repository yet.*
 
-- Analysis question
-- Method
-- Main result
+-   Analysis question
+-   Method
+-   Main result
 
 ::: notes
 Anastasia: add your analysis here once it is pushed to the R folder of the repository.
@@ -191,10 +203,10 @@ Anastasia: add your analysis here once it is pushed to the R folder of the repos
 
 ## Conclusion {.smaller}
 
-- *R. oryzae* gives the strongest transcriptional response in these analyses, mostly as downregulation
-- A set of 49 genes is shared by all three fungi, mostly at 4 h
-- *C. albicans* results look similar across Martina's and Greta's models, but are below the article's counts
-- Teo's statistics, and Swastika's and Anastasia's results, to be added
+-   *R. oryzae* gives the strongest transcriptional response in these analyses, mostly as downregulation
+-   A set of 49 genes is shared by all three fungi, mostly at 4 h
+-   *C. albicans* results look similar across Martina's and Greta's models, but are below the article's counts
+-   Teo's statistics, and Swastika's and Anastasia's results, to be added
 
 **Questions?**
 
