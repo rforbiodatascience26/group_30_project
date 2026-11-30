@@ -242,10 +242,12 @@ knitr::include_graphics("../results/swastika/R.oryzae vs control (24hr).png")
 
 :::: columns
 ::: {.column width="48%"}
+:::: {style="font-size: 0.6em;"}
 | Direction | Article 4h | Our 4h | Article 24h | Our 24h |
 |-----------|-----------:|-------:|------------:|--------:|
 | Up        |        106 |    157 |          39 |     166 |
 | Down      |        164 |    167 |          11 |      15 |
+::::
 :::
 ::::
 
