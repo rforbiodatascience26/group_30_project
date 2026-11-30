@@ -54,16 +54,68 @@ About 1 minute. Set the scene: three fungi, and the question of whether the immu
 About 1 minute. Read out the three research questions. The rest of the talk follows the team's analyses.
 :::
 
-## For Teo: descriptive and summary statistics {footer=false}
+## Teo: the data and its quality {footer=false}
 
-*Placeholder. Teo to add 1 to 3 slides here.*
+::::: columns
+::: {.column width="50%"}
+```{r}
+#| echo: false
+#| out-width: "100%"
 
-- Sample sizes per fungus, time point and donor
-- Summary statistics of the expression data
-- Statistical tests and what they show
+knitr::include_graphics("../results/04_design.png")
+```
+:::
+
+::: {.column width="50%"}
+```{r}
+#| echo: false
+#| out-width: "100%"
+
+knitr::include_graphics("../results/04_library_size.png")
+```
+:::
+:::::
+
+::: {style="font-size: 0.75em;"}
+- 63 samples: 8 donors × 4 stimuli × 2 time points, with only *R. oryzae* 24 h for donor E missing
+- Library sizes range from 5.8 to 23.9 million reads (about 4-fold), so counts are converted to log2(CPM + 1)
+- 62.7% of all counts are zero. 16,670 of 61,893 genes have at least 10 reads in at least 8 samples, and only these are kept for the PCA
+:::
 
 ::: notes
-Teo: replace this slide with your descriptive and statistics content. Keep it to 1 to 3 slides, and reduce the deck to 10 slides in total if you add more.
+About 1 minute. Teo's analysis, Analysis_Teo.qmd. The design is balanced apart from one missing sample. Sequencing depth differs between samples, which is why we normalise to CPM before comparing them. Most genes are barely detected, so they are filtered out before multivariate analysis.
+:::
+
+## Teo: principal component analysis {footer=false}
+
+::::: columns
+::: {.column width="50%"}
+```{r}
+#| echo: false
+#| out-width: "100%"
+
+knitr::include_graphics("../results/04_pca_stim.png")
+```
+:::
+
+::: {.column width="50%"}
+```{r}
+#| echo: false
+#| out-width: "100%"
+
+knitr::include_graphics("../results/04_pca_donor.png")
+```
+:::
+:::::
+
+::: {style="font-size: 0.75em;"}
+- PCA on the scaled log2(CPM + 1) values of the 16,670 kept genes. PC1 explains 32.2% and PC2 15.6% of the variance
+- Samples separate by time point (4 h versus 24 h), and most *R. oryzae* samples lie far from all other groups
+- *C. albicans*, *A. fumigatus* and control samples overlap more, and there is no clear clustering by donor
+:::
+
+::: notes
+About 1 minute. The PCA answers research question 1. Stimulus and time drive the main structure in the data, while donor does not. *R. oryzae* stands apart, which matches the strong *R. oryzae* response in the differential expression results that follow. A few *R. oryzae* samples sit with the other groups.
 :::
 
 ## Individual gene expression responses {footer=false}
@@ -197,7 +249,9 @@ Anastasia: add your analysis here once it is pushed to the R folder of the repos
 
 - *C. albicans* results look similar across Martina's and Greta's models, but are below the article's counts
 
-- Teo's statistics, and Swastika's and Anastasia's results, to be added
+- Samples separate mainly by time point and stimulus, not by donor, and *R. oryzae* stands apart in the PCA
+
+- Swastika's and Anastasia's results to be added
 
 **Questions?**
 
