@@ -29,15 +29,23 @@ editor: visual
 
 Three important human fungal pathogens:
 
--   *A. fumigatus*, *C. albicans* and *R. oryzae*
+- *A. fumigatus*, *C. albicans* and *R. oryzae*
 
 Fungal exposure triggers immune responses and changes host gene expression.
 
 Different fungi may activate different host defence mechanisms.
 
-::: notes
-About 1 minute. Set the scene: three fungi, and the question of whether the immune system responds to each one in the same way.
+::: {.column width="100%"}
+```{r}
+#| echo: false
+#| out-width: "90%"
+#| fig-align: "center"
+#| fig-height: 5.5
+
+knitr::include_graphics("../doc/background.png")
+```
 :::
+
 
 ## Aim and research questions {footer="false"}
 
@@ -76,9 +84,9 @@ knitr::include_graphics("../results/teo/04_library_size.png")
 :::::
 
 ::: {style="font-size: 0.75em;"}
--   63 samples: 8 donors × 4 stimuli × 2 time points, with only *R. oryzae* 24 h for donor E missing
--   Library sizes range from 6 to 24 million reads (about 4-fold), so counts are converted to log2(CPM + 1)
--   About 63% of all counts are zero. 16,670 of 61,893 genes have at least 10 reads in at least 8 samples, and only these are kept for the PCA
+- 63 samples: 8 donors × 4 stimuli × 2 time points, with only *R. oryzae* 24 h for donor E missing
+- Library sizes range from 6 to 24 million reads (about 4-fold), so counts are converted to log2(CPM + 1)
+- About 63% of all counts are zero. 16,670 of 61,893 genes have at least 10 reads in at least 8 samples, and only these are kept for the PCA
 :::
 
 ::: notes
@@ -108,10 +116,10 @@ knitr::include_graphics("../results/teo/04_pca_donor.png")
 :::::
 
 ::: {style="font-size: 0.75em;"}
--   PCA on the scaled log2(CPM + 1) values of the 16,670 kept genes. PC1 explains 32.2% and PC2 15.6% of the variance
--   Samples separate by time point (4 h versus 24 h), and most *R. oryzae* samples lie far from all other groups
--   *C. albicans*, *A. fumigatus* and control samples overlap more, and there is no clear clustering by donor
--   Donors G and H seem to cluster differently from other donors in the *R. oryzae* stimulated samples
+- PCA on the scaled log2(CPM + 1) values of the 16,670 kept genes. PC1 explains 32.2% and PC2 15.6% of the variance
+- Samples separate by time point (4 h versus 24 h), and most *R. oryzae* samples lie far from all other groups
+- *C. albicans*, *A. fumigatus* and control samples overlap more, and there is no clear clustering by donor
+- Donors G and H seem to cluster differently from other donors in the *R. oryzae* stimulated samples
 :::
 
 ::: notes
@@ -141,9 +149,9 @@ knitr::include_graphics("../results/martina/stacked_bar_gene_per_fungi.png")
 :::::
 
 ::: {style="font-size: 0.75em;"}
--   Significant genes: BH-adjusted q-value \< 0.05. Upregulated and downregulated genes have estimated effects above 1 or below -1.
--   *R. oryzae* accounts for about 92% of downregulated genes at 4h and 89% at 24h
--   The upregulated side changes over time: *R. oryzae* gives 66% of upregulated genes at 4h, but *C. albicans* gives 58% at 24h.
+- Significant genes: BH-adjusted q-value \< 0.05. Upregulated and downregulated genes have estimated effects above 1 or below -1.
+- *R. oryzae* accounts for about 92% of downregulated genes at 4h and 89% at 24h
+- The upregulated side changes over time: *R. oryzae* gives 66% of upregulated genes at 4h, but *C. albicans* gives 58% at 24h.
 :::
 
 ## Shared transcriptional responses across fungi {footer="false"}
@@ -171,28 +179,28 @@ knitr::include_graphics("../results/martina/time_overlap.png")
 :::::
 
 ::: {style="font-size: 0.75em;"}
--   The early shared response is mostly upregulation, which fits a rapid, general activation of host defence.
--   The late shared response flips to mostly downregulation.
--   Only 37 shared genes are specific to 4h and 12 to 24h, and none persist at both time points.
--   The shared response is not stable.
+- The early shared response is mostly upregulation, which fits a rapid, general activation of host defence.
+- The late shared response flips to mostly downregulation.
+- Only 37 shared genes are specific to 4h and 12 to 24h, and none persist at both time points.
+- The shared response is not stable.
 :::
 
 ## Greta: *C. albicans* against control {footer="false"}
 
-::::: columns
+:::: columns
 ::: {.column width="48%"}
 | Direction | Article 4h | Our 4h | Article 24h | Our 24h |
-|-----------|------------:|--------:|-------------:|---------:|
-| Up        |         821 |     420 |         1733 |      934 |
-| Down      |         234 |     222 |          715 |      506 |
+|-----------|-----------:|-------:|------------:|--------:|
+| Up        |        821 |    420 |        1733 |     934 |
+| Down      |        234 |    222 |         715 |     506 |
 :::
+::::
 
-:::
--   Same log2 fold change and adjusted p-value thresholds as the article
--   Model fitted per gene without DESeq2, so counts differ from the article
--   Counts are close to Martina's *C. albicans* results
+- Same log2 fold change and adjusted p-value thresholds as the article
+- Model fitted per gene without DESeq2, so counts differ from the article
+- Counts are close to Martina's *C. albicans* results
 
-::: columns
+::::: columns
 ::: {.column width="50%"}
 ```{r}
 #| echo: false
@@ -212,22 +220,20 @@ knitr::include_graphics("../results/greta/c_albicans_24h.png")
 :::
 :::::
 
-
 ::: notes
 About 1.5 minutes. Greta's analysis, analysis_greta.qmd. Our counts come from her per-gene models. The article counts are the ones she recorded from the paper. Her 24 h article total is recorded there as "1055" in one line, which looks like a copy error. The table uses the article's 24 h values, 1733 up and 715 down.
 :::
 
 ## R. oryzae against control {footer="false"}
 
-::::: columns
-
+:::::: columns
 ::: {.column width="50%"}
 ```{r}
 #| echo: false
 #| out-width: "100%"
 
 knitr::include_graphics(
-  "../results/Plot of R.oryzae vs control/R. oryzae vs control(4h).png"
+  "../results/swastika/R. oryzae vs control(4h).png"
 )
 ```
 :::
@@ -238,20 +244,18 @@ knitr::include_graphics(
 #| out-width: "100%"
 
 knitr::include_graphics(
-  "../results/Plot of R.oryzae vs control/R.oryzae vs control (24hr).png"
+  "../results/swastika/R.oryzae vs control (24hr).png"
 )
 
 ```
 :::
-
 
 ::: {style="font-size: 0.75em;"}
--   Gene expression was analysed using log2 CPM values, and differential expression was assessed     using adjusted p-values (BH correction).
--   One donor was excluded before model fitting due to a missing matching *R. oryzae* sample.
--   Strong inflammatory response observed at both 4 h and 24 h. 
+- Gene expression was analysed using log2 CPM values, and differential expression was assessed using adjusted p-values (BH correction).
+- One donor was excluded before model fitting due to a missing matching *R. oryzae* sample.
+- Strong inflammatory response observed at both 4 h and 24 h.
 :::
-
-:::::
+::::::
 
 ::: notes
 Swastika: add your analysis here once it is pushed to the R folder of the repository.
@@ -261,9 +265,9 @@ Swastika: add your analysis here once it is pushed to the R folder of the reposi
 
 *Placeholder. Anastasia's analysis is not in the repository yet.*
 
--   Analysis question
--   Method
--   Main result
+- Analysis question
+- Method
+- Main result
 
 ::: notes
 Anastasia: add your analysis here once it is pushed to the R folder of the repository.
@@ -271,31 +275,31 @@ Anastasia: add your analysis here once it is pushed to the R folder of the repos
 
 ## Conclusion and Discussion {.smaller}
 
--   
+- 
 
-    1.  Different responses depending on the fungal species: The differences in the numbers and directions of regulated genes suggest that the three fungi trigger distinct host transcriptional responses.
+  1.  Different responses depending on the fungal species: The differences in the numbers and directions of regulated genes suggest that the three fungi trigger distinct host transcriptional responses.
 
--   
+- 
 
-    2.  Changes over time: The stronger upregulation observed for C. albicans at 24 h, together with the lower number of shared genes at 24 h, suggests that the transcriptional response may change over time.
+  2.  Changes over time: The stronger upregulation observed for C. albicans at 24 h, together with the lower number of shared genes at 24 h, suggests that the transcriptional response may change over time.
 
--   
+- 
 
-    3.  The absence of genes shared at both 4h and 24h suggests that the common response across the three fungi is time-dependent. Some limitations we faced:
+  3.  The absence of genes shared at both 4h and 24h suggests that the common response across the three fungi is time-dependent. Some limitations we faced:
 
-    -   The analysis uses log2-transformed CPM values and linear models rather than a dedicated RNA-seq differential expression method such as DESeq2.
-    -   Donor differences were included in the model, but interactions between donor and fungal stimulus were not investigated.
-    -   The number of significant genes depends on the selected adjusted p-value threshold (q-value below 0.05) and effect-size thresholds (above 1 or below -1).
+  - The analysis uses log2-transformed CPM values and linear models rather than a dedicated RNA-seq differential expression method such as DESeq2.
+  - Donor differences were included in the model, but interactions between donor and fungal stimulus were not investigated.
+  - The number of significant genes depends on the selected adjusted p-value threshold (q-value below 0.05) and effect-size thresholds (above 1 or below -1).
 
--   *R. oryzae* gives the strongest transcriptional response in these analyses, mostly as downregulation
+- *R. oryzae* gives the strongest transcriptional response in these analyses, mostly as downregulation
 
--   A set of 49 genes is shared by all three fungi, mostly at 4 h
+- A set of 49 genes is shared by all three fungi, mostly at 4 h
 
--   *C. albicans* results look similar across Martina's and Greta's models, but are below the article's counts
+- *C. albicans* results look similar across Martina's and Greta's models, but are below the article's counts
 
--   Samples separate mainly by time point and stimulus, not by donor, and *R. oryzae* stands apart in the PCA
+- Samples separate mainly by time point and stimulus, not by donor, and *R. oryzae* stands apart in the PCA
 
--   Swastika's and Anastasia's results to be added
+- Swastika's and Anastasia's results to be added
 
 **Questions?**
 
