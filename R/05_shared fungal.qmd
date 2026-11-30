@@ -1,0 +1,192 @@
+---
+title: "05_shared fungal"
+format: html
+---
+The aim of this analysis is to investigate changes in gene expression in human peripheral blood mononuclear cells (PBMCs) following stimulation with Aspergillus fumigatus, compared with the RPMI control group.
+
+The analysis uses log-transformed counts per million (log-CPM) to evaluate gene expression differences at two time points: 4 hours and 24 hours after stimulation.
+
+```{r}
+library(tidyverse)
+
+# Load filtered Aspergillus fumigatus and control data
+data_af_filtered <- read_tsv("../data/data_af_filtered.tsv.gz")
+```
+
+```{r}
+#4h group 
+data_4h <- data_af_filtered |>
+  filter(time=="4h") |>
+  mutate(
+    stimulus = factor(
+      stimulus, 
+      levels = c ("Control_group", "A_fumigatus")
+      ),
+    donor= factor(donor)
+  )
+
+#24h group 
+data_24h <- data_af_filtered |>
+  filter(time=="24h")|>
+mutate(
+  stimulus= factor(
+    stimulus, 
+    levels = c ("Control_group","A_fumigatus")
+    ),
+  donor=factor(donor)
+)
+```
+
+
+```{r}
+#group observations by gene and nesting data for 4h 
+data_4h_nested <- data_4h |>
+  group_by(gene_id) |>
+  nest() |>
+  ungroup()
+
+#linear model for each gene for 4h
+data_4h_nested <- data_4h_nested|>
+  mutate(
+    model_object = map (
+      .x= data,
+      .f= ~ lm (
+        formula = log_cpm ~stimulus + donor, 
+        data = .x 
+      )
+      
+    )
+  )
+```
+
+```{r}
+#tidy models
+data_4h_nested <- data_4h_nested |>
+  mutate(
+    results = map(
+      model_object,
+      ~ broom::tidy(.x, conf.int = TRUE)
+    )
+  )
+
+#unnest the models 
+data_4h_results <- data_4h_nested |>
+  select(gene_id, results) |>
+  unnest(results)
+```
+
+```{r}
+# Keep only the A. fumigatus versus control comparison
+data_4h_results <- data_4h_results |>
+  filter(term == "stimulusA_fumigatus")
+
+#adjust p-values 
+data_4h_results <- data_4h_results |>
+  mutate(
+    p_adj = p.adjust(p.value, method = "BH")
+  )
+```
+
+```{r}
+#calculate significat values 
+data_4h_results <- data_4h_results |>
+  mutate(
+    neg_log10_padj = -log10(p_adj),
+    significant = p_adj < 0.05 & abs(estimate) > 1
+  )
+```
+
+```{r}
+#4h volcano plot
+ggplot(data_4h_results,
+       aes(x = estimate, y = neg_log10_padj,
+           colour = significant)) +
+  geom_point(alpha = 0.6) +
+  geom_vline(xintercept = c(-1, 1), linetype = "dashed") +
+  geom_hline(yintercept = -log10(0.05), linetype = "dashed") +
+  labs(
+    title = "Differential gene expression: A. fumigatus vs Control (4h)",
+    x = "Log2 fold change",
+    y = "-Log10 adjusted p-value",
+    colour = "Significant"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+#group observations and nesting data for 24h 
+data_24h_nested <- data_24h |>
+  group_by(gene_id) |>
+  nest() |>
+  ungroup()
+
+#linear model for 24h 
+data_24h_nested <- data_24h_nested|>
+  mutate(
+    model_object = map (
+      .x= data,
+      .f= ~ lm (
+        formula = log_cpm ~stimulus + donor, 
+        data = .x 
+      )
+      
+    )
+  )
+```
+
+```{r}
+#tidy models
+data_24h_nested <- data_24h_nested |>
+  mutate(
+    results = map(
+      model_object,
+      ~ broom::tidy(.x, conf.int = TRUE)
+    )
+  )
+
+#unnest model results 
+data_24h_results <- data_24h_nested |>
+  select(gene_id, results) |>
+  unnest(results)
+
+```
+
+```{r}
+# Keep only the A. fumigatus versus control comparison
+
+data_24h_results <- data_24h_results |>
+  filter(term == "stimulusA_fumigatus")
+
+#adjust p-values 
+data_24h_results <- data_24h_results |>
+  mutate(
+    p_adj = p.adjust(p.value, method = "BH")
+  )
+```
+
+```{r}
+#calculate significat values 
+data_24h_results <- data_24h_results |>
+  mutate(
+    neg_log10_padj = -log10(p_adj),
+    significant = p_adj < 0.05 & abs(estimate) > 1
+  )
+```
+ 
+```{r}
+#24h volcano plot
+ggplot(data_24h_results,
+       aes(x = estimate, y = neg_log10_padj,
+           colour = significant)) +
+  geom_point(alpha = 0.6) +
+  geom_vline(xintercept = c(-1, 1), linetype = "dashed") +
+  geom_hline(yintercept = -log10(0.05), linetype = "dashed") +
+  labs(
+    title = "Differential gene expression: A. fumigatus vs Control (24h)",
+    x = "Log2 fold change",
+    y = "-Log10 adjusted p-value",
+    colour = "Significant"
+  ) +
+  theme_minimal()
+```
+

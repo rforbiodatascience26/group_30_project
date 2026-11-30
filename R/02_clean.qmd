@@ -2,21 +2,23 @@
 title: "02_clean"
 format: html
 ---
-
 # Description of data variables:
-Sequencing identifier associated with the sequencing samples. They look like sequencing run and barcode information
-Time (4h and 24h) 
-Stimulation (Candita/ Aspergillus / Rhizopus / RPMI(control group))
-Samples (8 samples that represent 8 biological replicates/ 8 different human donours)
-Gene expression data (The nymbers represent the number of sequencing reads assigned to each gene in each sample)
+
+Sequencing identifier associated with the sequencing samples. They look like sequencing run and barcode information Time (4h and 24h) Stimulation (Candita/ Aspergillus / Rhizopus / RPMI(control group)) Samples (8 samples that represent 8 biological replicates/ 8 different human donours) Gene expression data (The nymbers represent the number of sequencing reads assigned to each gene in each sample)
 
 ```{r}
 library(tidyverse)
 ```
 
-Inspect the dataset
+Load the raw_data and inspect the dataset
 
 ```{r}
+raw_data <- read_csv("../data/raw_data.csv")
+```
+
+```{r}
+head(raw_data, n=10)
+raw_data<- read_csv("../data/raw_data.csv")
 View(raw_data)
 ```
 
@@ -72,16 +74,30 @@ metadata <- metadata |>
 head(metadata)
 ```
 
+5\) Save the metadata
 
-5\) Get just the mrna counts
+```{r}
+write_csv(metadata, "../data/metadata.csv")
+
+```
+
+
+6\) Get just the mrna counts
 
 ```{r}
 counts <- raw_data |>
   rename(gene_id = ...1) |>
   filter(str_starts(gene_id, "ENSG"))
 ```
+7\) save the counts
 
-6\) Quality check
+```{r}
+write_csv(counts, "../data/counts.csv")
+
+```
+
+8\) Quality check
+
 
 ```{r}
 #Any missing value?
@@ -89,7 +105,8 @@ metadata |>
   summarise(
     missing_sample_id = sum(is.na(sample_id)),
     missing_time = sum(is.na(time)),
-    missing_stimu = sum(is.na(stimu)),
+    missing_stimu = sum(is.na(stimulus)),
+    missing_stimulus = sum(is.na(stimulus)),
     missing_donor = sum(is.na(donor))
   )
 ```
@@ -105,7 +122,7 @@ counts |>
 ```{r}
 # Check the experimental design
 metadata |>
-  count(time, stimu)
+  count(time, stimulus)
 ```
 
 ```{r}
@@ -114,7 +131,7 @@ metadata |>
   count(donor)
 ```
 
-6\) More about quality control
+9\) More about quality control
 
 ```{r}
 # Check duplicated gene IDs
@@ -146,6 +163,7 @@ counts |>
 
 ```
 
+
 ```{r}
 # how many genes? 
 counts |>
@@ -154,3 +172,6 @@ counts |>
     zero_count_genes = sum(total_counts == 0)
   )
 ```
+
+
+
