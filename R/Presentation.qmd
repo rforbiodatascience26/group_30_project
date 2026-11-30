@@ -175,7 +175,7 @@ knitr::include_graphics("../results/martina/time_overlap.png")
 - The shared response is not stable.
 :::
 
-## Greta: *C. albicans* against control {footer="false"}
+## *C. albicans* against control {footer="false"}
 
 :::: columns
 ::: {.column width="48%"}
@@ -186,9 +186,11 @@ knitr::include_graphics("../results/martina/time_overlap.png")
 :::
 ::::
 
-- Same log2 fold change and adjusted p-value thresholds as the article
+::: {style="font-size: 0.75em;"}
+- Gene expression was analysed using log2 CPM values, and differential expression was assessed using adjusted p-values (BH correction).
 - Model fitted per gene without DESeq2, so counts differ from the article
 - Counts are close to Martina's *C. albicans* results
+:::
 
 ::::: columns
 ::: {.column width="50%"}
@@ -213,36 +215,41 @@ knitr::include_graphics("../results/greta/c_albicans_24h.png")
 
 ## R. oryzae against control {footer="false"}
 
-:::::: columns
-::: {.column width="50%"}
-```{r}
-#| echo: false
-#| out-width: "100%"
-
-knitr::include_graphics(
-  "../results/swastika/R. oryzae vs control(4h).png"
-)
-```
+::::: columns
+::: {.column width="48%"}
+| Direction | Article 4h | Our 4h | Article 24h | Our 24h |
+|-----------|------------:|--------:|-------------:|---------:|
+| Up        |         821 |     869 |         1733 |      154 |
+| Down      |         234 |    3926 |          715 |     2400 |
 :::
-
-::: {.column width="50%"}
-```{r}
-#| echo: false
-#| out-width: "100%"
-
-knitr::include_graphics(
-  "../results/swastika/R.oryzae vs control (24hr).png"
-)
-
-```
-:::
+::::
 
 ::: {style="font-size: 0.75em;"}
 - Gene expression was analysed using log2 CPM values, and differential expression was assessed using adjusted p-values (BH correction).
 - One donor was excluded before model fitting due to a missing matching *R. oryzae* sample.
 - Strong inflammatory response observed at both 4 h and 24 h.
 :::
-::::::
+
+::::: columns
+::: {.column width="50%"}
+```{r}
+#| echo: false
+#| out-width: "70%"
+
+knitr::include_graphics("../results/swastika/R. oryzae vs control(4h).png")
+```
+:::
+
+::: {.column width="50%"}
+```{r}
+#| echo: false
+#| out-width: "70%"
+
+knitr::include_graphics("../results/swastika/R.oryzae vs control (24hr).png")
+
+```
+:::
+::::
 
 
 
