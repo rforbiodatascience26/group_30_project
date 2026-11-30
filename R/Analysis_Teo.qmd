@@ -146,7 +146,7 @@ design_table <- samples |>
 design_table
 
 design_table |>
-  write_tsv(file = here("results/04_design_table.tsv"))
+  write_tsv(file = here("results/teo/04_design_table.tsv"))
 ```
 
 Which one?
@@ -185,7 +185,7 @@ design_plot <- samples |>
 design_plot
 
 ggsave(
-  filename = here("results/04_design.png"),
+  filename = here("results/teo/04_design.png"),
   plot = design_plot,
   width = 8,
   height = 3.5,
@@ -209,7 +209,7 @@ lib_size_summary <- samples |>
 lib_size_summary
 
 lib_size_summary |>
-  write_tsv(file = here("results/04_library_size_summary.tsv"))
+  write_tsv(file = here("results/teo/04_library_size_summary.tsv"))
 ```
 
 Library size differs a lot between samples. Therefore conversion to CPM will better represent and be comparable across donors...Lets take a picture
@@ -240,7 +240,7 @@ lib_size_plot <- samples |>
 lib_size_plot
 
 ggsave(
-  filename = here("results/04_library_size.png"),
+  filename = here("results/teo/04_library_size.png"),
   plot = lib_size_plot,
   width = 8,
   height = 4,
@@ -293,7 +293,7 @@ filter_plot <- genes |>
 filter_plot
 
 ggsave(
-  filename = here("results/04_filter.png"),
+  filename = here("results/teo/04_filter.png"),
   plot = filter_plot,
   width = 7,
   height = 4,
@@ -396,7 +396,7 @@ scree_plot <- pca_var |>
 scree_plot
 
 ggsave(
-  filename = here("results/04_pca_scree.png"),
+  filename = here("results/teo/04_pca_scree.png"),
   plot = scree_plot,
   width = 7,
   height = 3.5,
@@ -432,7 +432,7 @@ pca_stim <- pca_aug |>
 pca_stim
 
 ggsave(
-  filename = here("results/04_pca_stim.png"),
+  filename = here("results/teo/04_pca_stim.png"),
   plot = pca_stim,
   width = 7,
   height = 5,
@@ -467,7 +467,7 @@ pca_donor <- pca_aug |>
 pca_donor
 
 ggsave(
-  filename = here("results/04_pca_donor.png"),
+  filename = here("results/teo/04_pca_donor.png"),
   plot = pca_donor,
   width = 7,
   height = 5,
