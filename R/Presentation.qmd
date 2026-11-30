@@ -234,7 +234,7 @@ knitr::include_graphics("../results/swastika/R.oryzae vs control (24hr).png")
 :::
 :::::
 
-## A. fumigatus against control {footer="false"}
+## A. fumigatus against control: 4h {footer="false"}
 
 :::: columns
 ::: {.column width="48%"}
@@ -256,6 +256,27 @@ knitr::include_graphics("../results/anastasia/volcano_plot4h.png")
 :::
 
 ::: {.column width="50%"}
+:::: {style="font-size: 0.75em;"}
+- Differentially expressed genes were identified using BH-adjusted p-values \< 0.05 and an estimated effect size above +1 or below −1, indicating upregulation and downregulation, respectively.
+- *A. fumigatus* showed a more limited transcriptional response than the other fungi in the published analysis, with 270 significantly regulated genes at 4h, compared with much larger responses to *C. albicans* and *R. oryzae*.
+- At 4h, *A. fumigatus* induced a relatively balanced transcriptional response, with similar numbers of upregulated and downregulated genes.
+::::
+:::
+:::::
+
+## A. fumigatus against control: 24h {footer="false"}
+
+:::: columns
+::: {.column width="48%"}
+| Direction | Article 4h | Our 4h | Article 24h | Our 24h |
+|-----------|-----------:|-------:|------------:|--------:|
+| Up        |        106 |    157 |          39 |     166 |
+| Down      |        164 |    167 |          11 |      15 |
+:::
+::::
+
+::::: columns
+::: {.column width="50%"}
 ```{r}
 #| echo: false
 #| out-width: "100%"
@@ -263,15 +284,15 @@ knitr::include_graphics("../results/anastasia/volcano_plot4h.png")
 knitr::include_graphics("../results/anastasia/volcano_plot24h.png")
 ```
 :::
-:::::
 
-::: {style="font-size: 0.75em;"}
-- Differentially expressed genes were identified using BH-adjusted p-values \< 0.05 and an estimated effect size above +1 or below −1, indicating upregulation and downregulation, respectively.
-- *A. fumigatus* showed a more limited transcriptional response than the other fungi in the published analysis, with 270 significantly regulated genes at 4h and 50 at 24h, compared with much larger responses to *C. albicans* and *R. oryzae*.
-- At 4h, *A. fumigatus* induced a relatively balanced transcriptional response, with similar numbers of upregulated and downregulated genes.
+::: {.column width="50%"}
+:::: {style="font-size: 0.75em;"}
+- At 24h, the published analysis reported only 50 significantly regulated genes.
 - At 24h, the response shifted towards upregulation, with 166 upregulated compared with only 15 downregulated genes.
 - Among the four selected inflammatory markers, *CXCL8* was the only one meeting both significance and effect-size criteria at both time points.
+::::
 :::
+:::::
 
 ## Conclusion and Discussion {.smaller}
 
