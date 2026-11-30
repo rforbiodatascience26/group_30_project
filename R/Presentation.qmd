@@ -213,6 +213,14 @@ knitr::include_graphics("../results/greta/c_albicans_24h.png")
 
 ## R. oryzae against control {footer="false"}
 
+::::: columns
+::: {.column width="48%"}
+| Direction | Article 4h | Our 4h | Article 24h | Our 24h |
+|-----------|------------:|--------:|-------------:|---------:|
+| Up        |         821 |     869 |         1733 |      154 |
+| Down      |         234 |    3926 |          715 |     2400 |
+:::
+
 :::::: columns
 ::: {.column width="50%"}
 ```{r}
