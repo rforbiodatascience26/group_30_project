@@ -187,7 +187,7 @@ knitr::include_graphics("../results/martina/time_overlap.png")
 ::::
 
 ::: {style="font-size: 0.75em;"}
-- Same log2 fold change and adjusted p-value thresholds as the article
+- Gene expression was analysed using log2 CPM values, and differential expression was assessed using adjusted p-values (BH correction).
 - Model fitted per gene without DESeq2, so counts differ from the article
 - Counts are close to Martina's *C. albicans* results
 :::
