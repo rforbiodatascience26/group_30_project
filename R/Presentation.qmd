@@ -264,7 +264,7 @@ knitr::include_graphics(
 
 - 
 
-  3.  The absence of genes shared at both 4h and 24h suggests that the common response across the three fungi is time-dependent. Some limitations we faced:
+  2.  The absence of genes shared at both 4h and 24h suggests that the common response across the three fungi is time-dependent. Some limitations we faced:
 
   - The analysis uses log2-transformed CPM values and linear models rather than a dedicated RNA-seq differential expression method such as DESeq2.
   - Donor differences were included in the model, but interactions between donor and fungal stimulus were not investigated.

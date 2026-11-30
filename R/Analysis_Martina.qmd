@@ -226,7 +226,7 @@ ggplot(
     color = "Fungus"
   ) +
   theme_minimal()
-ggsave(filename = "scatplot_baseexpr_vs_estsize.png", path = "../results")
+ggsave(filename = "scatplot_baseexpr_vs_estsize.png", path = "../results/martina")
 ```
 
 Each point represents one gene-fungus comparison at one time point.
@@ -272,7 +272,7 @@ ggplot(significant_all, aes(
     color = "Fungus"
   ) +
   theme_minimal()
-ggsave(filename = "density_plot_estimated_effect_size.png", path = "../results")
+ggsave(filename = "density_plot_estimated_effect_size.png", path = "../results/martina")
 ```
 
 In the plot, positive values represent increased expression relative to the control, whereas negative values represent decreased expression. The position and shape of each density curve indicate whether the estimated effects are predominantly positive or negative, and whether they are concentrated around a particular effect size or spread across a wider range.
@@ -322,7 +322,7 @@ ggplot(gene_counts,
   ) +
   scale_y_continuous(labels = scales::percent) +
   theme_minimal()
-ggsave(filename = "stacked_bar_gene_per_fungi.png", path = "../results")
+ggsave(filename = "stacked_bar_gene_per_fungi.png", path = "../results/martina")
 ```
 
 In it, each bar represents 100% of the significantly regulated genes for each time point and regulation category (upregulated or downregulated) and the different colours show the proportion of genes associated with each fungal stimulus. We added the numbers inside the bars to indicate the actual number of genes for each stimulus, making it possible to compare both the relative proportions and the total number of genes.
@@ -383,7 +383,7 @@ ggplot(
     fill = "Regulation"
   ) +
   theme_minimal()
-ggsave(filename = "common_response.png", path = "../results")
+ggsave(filename = "common_response.png", path = "../results/martina")
 ```
 
 **5b. Comparing shared genes between time points**
@@ -459,7 +459,7 @@ ggplot(time_overlap, aes(x = category, y = n_genes, fill = category)) +
   ) +
   theme_minimal() +
   theme(legend.position = "none")
-ggsave(filename = "time_overlap.png", path = "../results")
+ggsave(filename = "time_overlap.png", path = "../results/martina")
 ```
 
 ## 6. Volcano plot of the shared genes
